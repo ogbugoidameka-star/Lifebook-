@@ -1,0 +1,1 @@
+document.querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>document.getElementById('view').textContent=b.dataset.v+' section selected. Connect this UI to a protected server/API to load records and perform authorized actions.');
