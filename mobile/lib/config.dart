@@ -1,10 +1,19 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
-const supabaseUrl = 'https://YOUR_PROJECT.supabase.co';
-const supabaseAnonKey = 'YOUR_SUPABASE_ANON_KEY';
+
+const supabaseUrl = 'https://qzclybijmqaqsnigwyem.supabase.co';
+
+const supabaseAnonKey = 'sb_publishable_itW-8iSjrxLSVfP7cmpkmw_kCX7G4a0';
+
 Future<void> initializeBackend() async {
-  if (supabaseUrl.contains('YOUR_PROJECT') || supabaseAnonKey.contains('YOUR_SUPABASE')) {
-    throw Exception('Configure Supabase credentials in lib/config.dart');
+  if (supabaseUrl.contains('YOUR_PROJECT') ||
+      supabaseAnonKey.contains('PASTE_KEY_HERE')) {
+    throw Exception('Configure Supabase credentials');
   }
-  await Supabase.initialize(url: supabaseUrl, anonKey: supabaseAnonKey);
+
+  await Supabase.initialize(
+    url: supabaseUrl,
+    anonKey: supabaseAnonKey,
+  );
 }
+
 SupabaseClient get supabase => Supabase.instance.client;
