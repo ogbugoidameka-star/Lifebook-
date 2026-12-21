@@ -36,7 +36,17 @@ jobs:
       - name: Install dependencies
         working-directory: mobile
         run: flutter pub get
-
+      - name: Verify Android internet permission
+        working-directory: mobile
+        run: |
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          echo "Checking Android manifest..."
+          cat "$MANIFEST"
+          grep -q 'android.permission.INTERNET' "$MANIFEST" || {
+            echo "Internet permission is missing!"
+            exit 1
+          }
+          echo "Internet permission is present."
       - name: Disable release lint checks
         working-directory: mobile
         shell: bash
