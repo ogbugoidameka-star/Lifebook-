@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:storage_client/storage_client.dart';
 import '../config.dart';
 
 class DiscoverScreen extends StatelessWidget {
