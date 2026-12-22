@@ -160,7 +160,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           .uploadBinary(
             path,
             _imageBytes!,
-            fileOptions: const FileOptions(
+            fileOptions: FileOptions(
               contentType: 'image/jpeg',
               upsert: false,
             ),
@@ -305,9 +305,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   radius: 58,
                   backgroundColor: Colors.green.shade100,
                   backgroundImage: _imageBytes != null
-                      ? MemoryImage(_imageBytes!)
+                      ? MemoryImage(_imageBytes!) as ImageProvider<Object>
                       : _avatarUrl != null
-                          ? NetworkImage(_avatarUrl!)
+                          ? NetworkImage(_avatarUrl!) as ImageProvider<Object>
                           : null,
                   child: _imageBytes == null && _avatarUrl == null
                       ? const Icon(Icons.person, size: 60)
