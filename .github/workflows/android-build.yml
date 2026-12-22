@@ -40,10 +40,21 @@ jobs:
           sed -i '2i\    <uses-permission android:name="android.permission.INTERNET" />' "$MANIFEST"
           grep 'android.permission.INTERNET' "$MANIFEST"
 
+      - name: Configure Lifebook email confirmation deep link
+        working-directory: mobile
+        run: |
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          sed -i '/<activity android:name="\.MainActivity"/a\
+              <intent-filter>\
+                  <action android:name="android.intent.action.VIEW" />\
+                  <category android:name="android.intent.category.DEFAULT" />\
+                  <category android:name="android.intent.category.BROWSABLE" />\
+                  <data android:scheme="lifebook" android:host="login-callback" />\
+              </intent-filter>' "$MANIFEST"
+
       - name: Install dependencies
         working-directory: mobile
         run: flutter pub get
-
       - name: Verify Android internet permission
         working-directory: mobile
         run: |
